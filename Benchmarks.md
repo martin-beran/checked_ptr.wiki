@@ -3,11 +3,11 @@
 ## Benchmark Program
 
 From benchmark program source
-[examples/benchmark.cpp](../examples/benchmark.cpp), several executables
+[examples/benchmark.cpp](../blob/master/examples/benchmark.cpp), several executables
 `benchmark_*` are built. Each executable uses a different method of
 synchronizing access to a shared pointer.
 
-Script [examples/run_benchmark.sh](../examples/run_benchmark.sh) is used to
+Script [examples/run_benchmark.sh](../blob/master/examples/run_benchmark.sh) is used to
 invoke the benchmark programs with various values of parameters: the benchmark
 executable, a list of numbers of threads, the number of iterations, and a list
 of numbers of read iterations per a write iteration.
