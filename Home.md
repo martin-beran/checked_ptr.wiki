@@ -16,6 +16,9 @@ It would be ideal to implement thread-safety for shared pointers using atomic op
 
 We aim at optimizing the read operation only, so we use existing atomic operations guarded by a mutex for modifications of a shared pointer. We include an atomic flag in the target object. It  signals to reading threads whether the target object is valid. Each reader thread creates a private copy of the shared pointer (common to all threads and guarded by a mutex). Before each read of a value from the target data structure it checks the validity flag. If the target object is still valid, it simply uses the value. If the writer thread wants to change a value, it copies the data structure, modifies the copy, stores the pointer to the modified copy in the shared pointer, and unsets the validity flag in the old copy. Then each reader thread detects the unset flag and reloads the shared pointer, now pointing to the new value.
 
+## Performance
+
+Some [benchmark results](Benchmarks) are available.
 ## Related Work
 
 This implementation was motivated by a [lock-free implementation of shared pointers for the Rust programming language](https://github.com/vorner/arc-swap).
