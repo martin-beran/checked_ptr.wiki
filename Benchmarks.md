@@ -2,7 +2,25 @@
 
 ## Benchmark Program
 
+From benchmark program source
+[examples/benchmark.cpp](../examples/benchmark.cpp), several executables
+`benchmark_*` are built. Each executable uses a different method of
+synchronizing access to a shared pointer.
+
+Script [examples/run_benchmark.sh](../examples/run_benchmark.sh) is used to
+invoke the benchmark programs with various values of parameters: the benchmark
+executable, a list of numbers of threads, the number of iterations, and a list
+of numbers of read iterations per a write iteration.
+
 ## Results
 
-Raw result files:
+Raw result files for all benchmark executables:
 * [benchmark_checked_raw_ptr_mutex.out](benchmarks/benchmark_checked_raw_ptr_mutex.out)
+* [benchmark_checked_raw_ptr.out](benchmarks/benchmark_checked_raw_ptr.out)
+* [benchmark_checked_shared_ptr_mutex.out](benchmarks/benchmark_checked_shared_ptr_mutex.out)
+* [benchmark_checked_shared_ptr.out](benchmarks/benchmark_checked_shared_ptr.out)
+* [benchmark_checked_weak_ptr_mutex.out](benchmarks/benchmark_checked_weak_ptr_mutex.out)
+* [benchmark_checked_weak_ptr.out](benchmarks/benchmark_checked_weak_ptr.out)
+* [benchmark_shared_mutex_ptr.out](benchmarks/benchmark_shared_mutex_ptr.out)
+* [benchmark_shared_ptr.out](benchmarks/benchmark_shared_ptr.out)
+* [benchmark_shared_rwlock_ptr.out](benchmarks/benchmark_shared_rwlock_ptr.out)
