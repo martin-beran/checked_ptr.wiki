@@ -72,6 +72,9 @@ Using `shared_ptr` synchronized by a read-write lock (implemented by a `shared_m
 ![shared_rwlock_ptr_threadops](benchmarks/shared_rwlock_ptr_threadops.png)
 ![shared_rwlock_ptr_allops](benchmarks/shared_rwlock_ptr_allops.png)
 
+The ratio of execution time for `checked_shared_ptr::get_shared` (shown in graph [checked_shared_ptr_threadops](benchmarks/checked_shared_ptr_threadops.png)) and `checked_shared_ptr::get_raw` (shown in graph [checked_raw_ptr_threadops](benchmarks/checked_raw_ptr_threadops.png).
+![ratio_shared_raw](benchmarks/ratio_shared_raw.png)
+
 ## Conclusion
 
 * The benchmarks were run on a machine with 12 CPUs (6 cores, 2 threads on each core). Therefore the available computing power grows up to 12 threads. Without any overhead, `threadops` (time divided by operations per thread) should be constant up to 12 threads and then grow linearly due to multiple threads scheduled on a single CPU. Similarly, `allops` (time divided by the product of threads and operations per thread) should decrease in the inverse proportion of the number of threads up to 12 threads due to increasing available computing power. Then it should be constant, as the total number of operations increases by the same factor as the amount of work allocated to each CPU. 
