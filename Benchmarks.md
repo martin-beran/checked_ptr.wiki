@@ -25,4 +25,4 @@ Raw result files for all benchmark executables:
 * [benchmark_shared_ptr.out](benchmarks/benchmark_shared_ptr.out) – sharing a `shared_ptr` among threads (modifies reference count on each access), synchronized by `atomic_{load,store}_explicit`
 * [benchmark_shared_rwlock_ptr.out](benchmarks/benchmark_shared_rwlock_ptr.out) – sharing a `shared_ptr` among threads (modifies reference count on each access), synchronized by a `shared_mutex`
 
-Results in [GNU Octave](https://www.gnu.org/software/octave/) format, which can be loaded into Octave variables by the `load benchmark.octave` command: [benchmark.octave](benchmark.octave)
+Results in [GNU Octave](https://www.gnu.org/software/octave/) format, which can be loaded into Octave variables by the `load benchmark.octave` command: [benchmark.octave](benchmark/benchmark.octave)
