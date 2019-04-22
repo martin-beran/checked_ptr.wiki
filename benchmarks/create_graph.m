@@ -1,5 +1,4 @@
-function create_graph(name)
-  val=eval(name);
+function create_graph(val, name)
   threads=reshape(val(:,1),6,8);
   writes=reshape(1./val(:,3),6,8);
   tpwt=reshape(mean(val(:,4:8),2)./val(:,2), 6,8);
