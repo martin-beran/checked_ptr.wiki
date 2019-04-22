@@ -75,6 +75,9 @@ Using `shared_ptr` synchronized by a read-write lock (implemented by a `shared_m
 The ratio of execution time for `checked_shared_ptr::get_shared` (shown in graph [checked_shared_ptr_threadops](benchmarks/checked_shared_ptr_threadops.png)) and `checked_shared_ptr::get_raw` (shown in graph [checked_raw_ptr_threadops](benchmarks/checked_raw_ptr_threadops.png).
 ![ratio_shared_raw](benchmarks/ratio_shared_raw.png)
 
+The ratio of execution time for `std::shared_ptr` (shown in graph [shared_ptr_threadops](benchmarks/shared_ptr_threadops.png)) and `checked_shared_ptr::get_shared` (shown in graph [checked_shared_ptr_threadops](benchmarks/checked_shared_ptr_threadops.png)).
+![ratio_std_checked](benchmarks/ratio_std_checked.png)
+
 ## Conclusion
 
 * The benchmarks were run on a machine with 12 CPUs (6 cores, 2 threads on each core). Therefore the available computing power grows up to 12 threads. Without any overhead, `threadops` (time divided by operations per thread) should be constant up to 12 threads and then grow linearly due to multiple threads scheduled on a single CPU. Similarly, `allops` (time divided by the product of threads and operations per thread) should decrease in the inverse proportion of the number of threads up to 12 threads due to increasing available computing power. Then it should be constant, as the total number of operations increases by the same factor as the amount of work allocated to each CPU. 
@@ -82,7 +85,8 @@ The ratio of execution time for `checked_shared_ptr::get_shared` (shown in graph
 * Increasing execution time with number of threads greater than the number of CPUs is caused both by increasing overhead and increasing work scheduled to each CPU.
 * There is not a great difference between using an explicit mutex and standard library specializations of atomic operations for synchronizing access to `std::shared_ptr` in `master_ptr`.
 * When sharing `std::shared_ptr`, using mutex is about twice as fast as atomic operations. Using read-write lock (`std::shared_mutex`) is a bit slower than a normal (exclusive) mutex. There is an unexplained execution time peak for 2 threads.
-* _For all cases where the number of reads is significantly bigger (10 times or more) than the number of writes and there is any parallelism (more than one thread), the `checked_shared_ptr::get_raw` is is the fastest method, by at least an order of magnitude, because it needs just one test of an atomic Boolean flag and no modification of reference counters per read operation._
+* _Except a single thread performing as many writes as reads, the `checked_ptr` library is faster than using `std::shared_ptr`._ For a single thread, the speedup is probably caused by the overhead of explicit atomic operations on `std::shared_ptr`.
+* _For all cases where the number of reads is significantly bigger (10 times or more) than the number of writes and there is any parallelism (more than one thread), the `checked_shared_ptr::get_raw` is the fastest method, by at least an order of magnitude, because it needs just one test of an atomic Boolean flag and no modification of reference counters per read operation._
 * Operations implemented by `checked_shared_ptr::get_shared` and `checked_weak_ptr::get_shared` are dominated by the cost of modifying reference counters. Hence the time depends on the overhead caused by an increasing number of threads. The time is almost independent on the ration of read/write operations, because reference counters are modified even for reads.
 * The cost of `checked_weak_ptr::get_shared` is significantly greater thant `checked_shared_ptr::get_shared` for some unexplained reason.
 
