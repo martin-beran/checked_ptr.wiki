@@ -15,12 +15,12 @@ of numbers of read iterations per a write iteration.
 ## Results
 
 Raw result files for all benchmark executables:
-* [benchmark_checked_raw_ptr_mutex.out](benchmarks/benchmark_checked_raw_ptr_mutex.out)
-* [benchmark_checked_raw_ptr.out](benchmarks/benchmark_checked_raw_ptr.out)
-* [benchmark_checked_shared_ptr_mutex.out](benchmarks/benchmark_checked_shared_ptr_mutex.out)
-* [benchmark_checked_shared_ptr.out](benchmarks/benchmark_checked_shared_ptr.out)
-* [benchmark_checked_weak_ptr_mutex.out](benchmarks/benchmark_checked_weak_ptr_mutex.out)
-* [benchmark_checked_weak_ptr.out](benchmarks/benchmark_checked_weak_ptr.out)
-* [benchmark_shared_mutex_ptr.out](benchmarks/benchmark_shared_mutex_ptr.out)
-* [benchmark_shared_ptr.out](benchmarks/benchmark_shared_ptr.out)
-* [benchmark_shared_rwlock_ptr.out](benchmarks/benchmark_shared_rwlock_ptr.out)
+* [benchmark_checked_raw_ptr_mutex.out](benchmarks/benchmark_checked_raw_ptr_mutex.out) – using `checked_shared_ptr::get_raw` (does not modify reference count on each access), access to `shared_ptr` in `master_ptr` synchronized by a mutex 
+* [benchmark_checked_raw_ptr.out](benchmarks/benchmark_checked_raw_ptr.out) – using `checked_shared_ptr::get_raw` (does not modify reference count on each access), access to `shared_ptr` in `master_ptr` synchronized by `atomit_{load,store}_explicit`
+* [benchmark_checked_shared_ptr_mutex.out](benchmarks/benchmark_checked_shared_ptr_mutex.out) – using `checked_shared_ptr::get_shared` (modifies reference count on each access), access to `shared_ptr` in `master_ptr` synchronized by a mutex
+* [benchmark_checked_shared_ptr.out](benchmarks/benchmark_checked_shared_ptr.out) – using `checked_shared_ptr::get_shared` (modifies reference count on each access), access to `shared_ptr` in `master_ptr` synchronized by `atomic_{load,store}_explicit`
+* [benchmark_checked_weak_ptr_mutex.out](benchmarks/benchmark_checked_weak_ptr_mutex.out) – using `checked_weak_ptr::get_shared` (modifies reference count on each access), access to `shared_ptr` in `master_ptr` synchronized by a mutex
+* [benchmark_checked_weak_ptr.out](benchmarks/benchmark_checked_weak_ptr.out) – using `checked_weak_ptr::get_shared` (modifies reference count on each access), access to `shared_ptr` in `master_ptr` synchronized by `atomic_{load,store}_explicit`
+* [benchmark_shared_mutex_ptr.out](benchmarks/benchmark_shared_mutex_ptr.out) – sharing a `shared_ptr` among threads, synchronized by a `mutex`
+* [benchmark_shared_ptr.out](benchmarks/benchmark_shared_ptr.out) – sharing a `shared_ptr` among threads, synchronized by `atomic_{load,store}_explicit`
+* [benchmark_shared_rwlock_ptr.out](benchmarks/benchmark_shared_rwlock_ptr.out) – sharing a `shared_ptr` among threads, synchronized by a `shared_mutex`
