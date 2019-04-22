@@ -73,3 +73,9 @@ Using `shared_ptr` synchronized by a read-write lock (implemented by a `shared_m
 ![shared_rwlock_ptr_allops](benchmarks/shared_rwlock_ptr_allops.png)
 
 ## Conclusion
+
+* The benchmarks were run on a machine with 12 CPUs (6 cores, 2 threads on each core). Therefore the available computing power grows up to 12 threads. Without any overhead, `threadops` (time divided by operations per thread) should be constant up to 12 threads and then grow linearly due to multiple threads scheduled on a single CPU. Similarly, `allops` (time divided by the product of threads and operations per thread) should decrease in the inverse proportion of the number of threads up to 12 threads due to increasing available computing power. Then it should be constant, as the total number of operations increases by the same factor as the amount of work allocated to each CPU. 
+* Increasing execution time with increasing number of threads up to the number of CPUs is caused by increasing communication and synchronization overhead.
+* Increasing execution time with number of threads greater than the number of CPUs is caused both by increasing overhead and increasing work scheduled to each CPU.
+* There is not a great difference between using an explicit mutex and standard library specializations of atomic operations for synchronizing access to `std::shared_ptr` in `master_ptr`.
+* When sharing `std::shared_ptr`, using mutex is about twice as fast as atomic operations. Using read-write lock (`std::shared_mutex`) is a bit slower than a normal (exclusive) mutex. There is an unexplained execution time peak for 2 threads.
