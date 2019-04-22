@@ -34,39 +34,41 @@ of numbers of read iterations per a write iteration. The number of iterations is
 **Graphs.**
 For each result matrix, two 3D graphs are shown, displaying the execution time per a single operation dependent on the number of threads and the ratio of write and read operations. Each time value is computed as the mean of 5 measurements. Each graph image file with suffix `_threadops` shows the total execution time divided by the number of iterations per thread. Each graph image file wit suffix `_allops` shows the total execution divided by the number of all operations, that is, by the product of the number of iterations per thread multiplied by the number of threads.
 
-Using `checked_shared_ptr::get_raw` with a mutex in `master_ptr`
+Graphs were created by a [GNU Octave function](benchmarks/create_graph.m).
+
+Using `checked_shared_ptr::get_raw` with a mutex in `master_ptr`:
 ![checked_raw_ptr_mutex_threadops](benchmarks/checked_raw_ptr_mutex_threadops.png)
 ![checked_raw_ptr_mutex_allops](benchmarks/checked_raw_ptr_mutex_allops.png)
 
-Using `checked_shared_ptr::get_raw` with atomic operations in `master_ptr`
+Using `checked_shared_ptr::get_raw` with atomic operations in `master_ptr`:
 ![checked_raw_ptr_threadops](benchmarks/checked_raw_ptr_threadops.png)
 ![checked_raw_ptr_allops](benchmarks/checked_raw_ptr_allops.png)
 
-Using `checked_shared_ptr::get_shared` with a mutex in `master_ptr`
+Using `checked_shared_ptr::get_shared` with a mutex in `master_ptr`:
 ![checked_shared_ptr_mutex_threadops](benchmarks/checked_shared_ptr_mutex_threadops.png)
 ![checked_shared_ptr_mutex_allops](benchmarks/checked_shared_ptr_mutex_allops.png)
 
-Using `checked_shared_ptr::get_shared` with atomic operations in `master_ptr`
+Using `checked_shared_ptr::get_shared` with atomic operations in `master_ptr`:
 ![checked_shared_ptr_threadops](benchmarks/checked_shared_ptr_threadops.png)
 ![checked_shared_ptr_allops](benchmarks/checked_shared_ptr_allops.png)
 
-Using `checked_weak_ptr::get_shared` with a mutex in `master_ptr`
+Using `checked_weak_ptr::get_shared` with a mutex in `master_ptr`:
 ![checked_weak_ptr_mutex_threadops](benchmarks/checked_weak_ptr_mutex_threadops.png)
 ![checked_weak_ptr_mutex_allops](benchmarks/checked_weak_ptr_mutex_allops.png)
 
-Using `checked_weak_ptr::get_shared` with atomic operations in `master_ptr`
+Using `checked_weak_ptr::get_shared` with atomic operations in `master_ptr`:
 ![checked_weak_ptr_threadops](benchmarks/checked_weak_ptr_threadops.png)
 ![checked_weak_ptr_allops](benchmarks/checked_weak_ptr_allops.png)
 
-Using `shared_ptr` synchronized by a mutex
+Using `shared_ptr` synchronized by a mutex:
 ![shared_mutex_ptr_threadops](benchmarks/shared_mutex_ptr_threadops.png)
 ![shared_mutex_ptr_allops](benchmarks/shared_mutex_ptr_allops.png)
 
-Using `shared_ptr` synchronized by atomic operations
+Using `shared_ptr` synchronized by atomic operations:
 ![shared_ptr_threadops](benchmarks/shared_ptr_threadops.png)
 ![shared_ptr_allops](benchmarks/shared_ptr_allops.png)
 
-Using `shared_ptr` synchronized by a read-write lock (implemented by a `shared_mutex`)
+Using `shared_ptr` synchronized by a read-write lock (implemented by a `shared_mutex`):
 ![shared_rwlock_ptr_threadops](benchmarks/shared_rwlock_ptr_threadops.png)
 ![shared_rwlock_ptr_allops](benchmarks/shared_rwlock_ptr_allops.png)
 
